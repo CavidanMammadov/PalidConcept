@@ -1,0 +1,11 @@
+using PalidArt.Admin.Core.Entities.Common;
+
+namespace PalidArt.Admin.Core.Entities.Identity;
+public class RefreshToken : AuditableEntity
+{
+    public string Token { get; set; } = string.Empty;
+    public Guid UserId { get; set; }
+    public DateTime TokenExpireTime { get; set; }
+    public bool TokenIsRevoked { get; set; }
+    public AdminUser User { get; set; } = null!;
+}
