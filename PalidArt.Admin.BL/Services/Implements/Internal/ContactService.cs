@@ -29,6 +29,9 @@ public class ContactService : IContactService
     int size = 10,
     CancellationToken cancellationToken = default)
     {
+        page = Math.Max(page, 1);
+        size = Math.Clamp(size, 1, 100);
+
         var query = _context.Contacts
             .AsNoTracking()
             .Where(c => !c.IsDeleted);

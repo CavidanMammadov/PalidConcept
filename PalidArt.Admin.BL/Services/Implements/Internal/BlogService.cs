@@ -70,6 +70,8 @@ public class BlogService : IBlogService
 
     public async Task<List<BlogGetAllDto>> GetWithPagination(int take, int page, bool isDeleted, bool isActive)
     {
+        page = Math.Max(page, 1);
+        take = Math.Clamp(take, 1, 100);
         return await _context.Blogs
             .Where(x => x.IsDeleted == isDeleted && x.IsActive == isActive)
             .Skip((page - 1) * take)
@@ -107,18 +109,17 @@ public class BlogService : IBlogService
         var data = await _context.Blogs.FirstOrDefaultAsync(x => x.Id == id);
         if (data is null) throw new NotFoundException("Blog tapılmadı.");
 
-        string oldImage = data.ImageUrl;
-        string newImage = null;
-        if (dto.Image != null)
-        {
-            newImage = await _fileService.SaveImageAsync(dto.Image, "Blogs");
-            await _fileService.DeleteImageAsync(oldImage);
-        }
+        var oldImage = data.ImageUrl;
+        var newImage = dto.Image is null ? null : await _fileService.SaveImageAsync(dto.Image, "Blogs");
+        if (newImage is not null)
+            data.ImageUrl = newImage;
         data.Title = dto.Title;
         data.Subtitle = dto.Subtitle;
         data.Description = dto.Description;
-        data.ImageUrl = newImage!;
         await _context.SaveChangesAsync();
+
+        if (newImage is not null && !string.IsNullOrEmpty(oldImage))
+            await _fileService.DeleteImageAsync(oldImage);
         return data;
     }
 

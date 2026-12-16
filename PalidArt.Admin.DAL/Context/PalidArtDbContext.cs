@@ -26,7 +26,6 @@ namespace PalidArt.Admin.DAL.Context
         public DbSet<Testimonial> Testimonials { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderItem> OrderItems { get; set; }
-        public DbSet<OrderHistory> OrderHistories { get; set; }
         public DbSet<Notification> Notifications { get; set; }
         public DbSet<CategoryTranslation> CategoryTranslations => Set<CategoryTranslation>();   
         protected override void OnModelCreating(ModelBuilder modelBuilder)

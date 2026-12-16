@@ -19,9 +19,6 @@ namespace PalidArt.Admin.BL.Validators.Slider
             RuleFor(x => x.Subtitle)
                 .NotEmpty().WithMessage("Subtitle boş ola bilməz")
                 .MaximumLength(250).WithMessage("Subtitle 250 simvoldan çox ola bilməz");
-
-            RuleFor(x => x.Image)
-                .NotNull().WithMessage("Şəkil mütləq seçilməlidir");
         }
     }
 }

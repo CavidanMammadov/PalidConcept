@@ -40,7 +40,7 @@ public class AuthService : IAuthService
         if (string.IsNullOrEmpty(signInDTO.Email))
             throw new InvalidUserCredentialsException("Daxil edilən məlumatlar yanlışdır.");
 
-        var user = await _adminUsers.FirstOrDefaultAsync(u => u.Email == signInDTO.Email);
+        var user = await _adminUsers.FirstOrDefaultAsync(u => u.Email == signInDTO.Email.Trim().ToLower());
 
         if (user is null)
             throw new InvalidUserCredentialsException();

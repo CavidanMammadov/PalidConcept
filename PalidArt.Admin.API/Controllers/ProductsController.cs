@@ -43,7 +43,7 @@ public class ProductsController(IProductService _service) : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(Guid id, ProductPutDTO dto)
+    public async Task<IActionResult> Update(Guid id, [FromForm] ProductPutDTO dto)
     {
         var data = await _service.UpdateAsync(id, dto);
         return Ok(data);

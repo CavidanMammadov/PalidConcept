@@ -20,4 +20,8 @@
 
  
 
+  <ItemGroup>
+    <EmbeddedResource Include="Scripts\EnsureCustomerTables.sql" LogicalName="EnsureCustomerTables.sql" />
+  </ItemGroup>
+
 </Project>

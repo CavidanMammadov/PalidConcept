@@ -42,8 +42,12 @@ public class ContactInfoService : IContactInfoService
     public async Task<Response<ContactInfoGetDTO>> UpdateContactInfoAsync(ContactInfoPutDTO contactInfoUpdateDTO)
     {
         var contactInfo = await _contactInfos.FirstOrDefaultAsync();
+        // İlk dəfə yadda saxlayanda qeyd yaradılır
         if (contactInfo is null)
-            throw new NotFoundException("Əlaqə məlumatları tapılmadı.");
+        {
+            contactInfo = new ContactInfo { Id = Guid.NewGuid() };
+            _contactInfos.Add(contactInfo);
+        }
         contactInfo.Email = contactInfoUpdateDTO.Email;
         contactInfo.PhoneNumbers = contactInfoUpdateDTO.PhoneNumber;
         contactInfo.Address = contactInfoUpdateDTO.Address;

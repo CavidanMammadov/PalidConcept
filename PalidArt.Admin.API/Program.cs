@@ -1,4 +1,5 @@
 using FluentValidation.AspNetCore;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using PalidArt.Admin.API;
@@ -59,6 +60,10 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddServices();
 builder.Services.AddFluentValidation();
 builder.Services.AddJwt(builder.Configuration);
+
+// Standart olaraq bütün endpoint-lər token tələb edir; açıq olanlar [AllowAnonymous] ilə işarələnir
+builder.Services.AddAuthorization(options =>
+    options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
 
 builder.Services.Configure<CloudinarySettings>(
     builder.Configuration.GetSection("CloudinarySettings"));
@@ -132,7 +137,7 @@ app.MapGet("/", () => Results.Ok(new
     Message = "PalidArt Admin API is running",
     Environment = app.Environment.EnvironmentName,
     Time = DateTime.UtcNow
-}));
+})).AllowAnonymous();
 
 app.MapControllers();
 app.MapHub<PalidArt.Admin.API.Hubs.NotificationHub>("/hubs/notifications");

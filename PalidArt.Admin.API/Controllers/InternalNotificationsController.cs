@@ -15,13 +15,13 @@ public class InternalNotificationsController(
     IHubContext<NotificationHub> hub,
     IConfiguration configuration) : ControllerBase
 {
-    public record OrderLine(string Name, int Quantity, decimal UnitPrice);
+    public record OrderLine(string Name, int Quantity, decimal UnitPrice, string? Notes = null);
 
     public record NewOrderNotification(
         Guid Id, string? Type, string Title, string Message,
         Guid OrderId, string OrderNumber, string CustomerName, decimal TotalAmount,
         bool EmailSent, string? SmmEmail, string? Error, DateTime SentAt,
-        string? CustomerPhone = null, string? RecipientPhone = null, List<OrderLine>? Items = null);
+        string? CustomerPhone = null, List<OrderLine>? Items = null);
 
     [HttpPost("new-order")]
     public async Task<IActionResult> NewOrder([FromBody] NewOrderNotification model, CancellationToken ct)

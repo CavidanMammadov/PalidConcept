@@ -92,12 +92,9 @@ public class DashboardSalesDto
     public int TotalSoldOrders { get; set; }
     public int OrdersThisMonth { get; set; }
     public decimal AverageOrderValue { get; set; }
-    public decimal TotalDeliveryFees { get; set; }
 
     // key: OrderStatuses adı, value: sifariş sayı
     public Dictionary<string, int> OrdersByStatus { get; set; } = new();
-    // key: OrderHistory.Status (Pending, Approved, ...), value: say
-    public Dictionary<string, int> PaymentsByStatus { get; set; } = new();
 
     public List<MonthlyRevenueDto> RevenueLastSixMonths { get; set; } = new();
     public List<TopProductDto> TopProducts { get; set; } = new();

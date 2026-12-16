@@ -16,8 +16,8 @@ public class DashboardService : IDashboardService
     // Biznes Bakı vaxtı ilə işləyir (UTC+4, yay vaxtı yoxdur). DB-də tarixlər UTC saxlanılır.
     private static readonly TimeSpan BakuOffset = TimeSpan.FromHours(4);
 
-    // Satış sayılan sifarişlər — yalnız pulu ödənmiş olanlar (statusları burada bir yerdən idarə edin).
-    // Pending (ödənilməyib) və Cancelled (ləğv) gəlirə daxil EDİLMİR.
+    // Satış sayılan sifarişlər — təsdiqlənmiş / çatdırılmış olanlar (statusları burada bir yerdən idarə edin).
+    // Pending (hələ təsdiqlənməyib) və Cancelled (ləğv) gəlirə daxil EDİLMİR.
     private static readonly Expression<Func<Order, bool>> SoldOrderFilter = o =>
         !o.IsDeleted &&
         (o.Status == OrderStatuses.Paid ||
@@ -260,7 +260,6 @@ public class DashboardService : IDashboardService
 
         var totalRevenue = await soldOrders.SumAsync(o => (decimal?)o.TotalAmount, ct) ?? 0;
         var totalOrders = await soldOrders.CountAsync(ct);
-        var totalDeliveryFees = await soldOrders.SumAsync(o => (decimal?)o.DeliveryFee, ct) ?? 0;
 
         var revenueToday = await soldOrders
             .Where(o => o.CreatedAt >= today)
@@ -289,17 +288,6 @@ public class DashboardService : IDashboardService
 
         var ordersByStatus = Enum.GetValues<OrderStatuses>()
             .ToDictionary(s => s.ToString(), s => statusGroups.FirstOrDefault(g => g.Status == s)?.Count ?? 0);
-
-        var paymentGroups = await _context.Set<OrderHistory>()
-            .AsNoTracking()
-            .Where(h => !h.IsDeleted)
-            .GroupBy(h => h.Status)
-            .Select(g => new { Status = g.Key, Count = g.Count() })
-            .ToListAsync(ct);
-
-        var paymentsByStatus = paymentGroups
-            .GroupBy(g => string.IsNullOrWhiteSpace(g.Status) ? "Unknown" : g.Status)
-            .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
 
         var monthlyRaw = (await soldOrders
             .Where(o => o.CreatedAt >= sixMonthsStart)
@@ -382,9 +370,7 @@ public class DashboardService : IDashboardService
             TotalSoldOrders = totalOrders,
             OrdersThisMonth = ordersThisMonth,
             AverageOrderValue = totalOrders == 0 ? 0 : Math.Round(totalRevenue / totalOrders, 2),
-            TotalDeliveryFees = totalDeliveryFees,
             OrdersByStatus = ordersByStatus,
-            PaymentsByStatus = paymentsByStatus,
             RevenueLastSixMonths = monthly,
             TopProducts = topProducts,
             SalesPerCategory = salesPerCategory,

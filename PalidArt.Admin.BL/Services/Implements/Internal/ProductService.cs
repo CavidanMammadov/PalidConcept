@@ -259,7 +259,12 @@ public class ProductService : IProductService
                 DiscountedPrice = x.DiscountedPrice,
                 DisplayPrice = x.DiscountedPrice ?? x.Price,
                 ImageUrl = x.ImageUrl,
-                CategoryId = x.CategoryId
+                CategoryId = x.CategoryId,
+                CategoryName = x.Category.Name,
+                Images = x.Images!
+                    .Where(i => !i.IsDeleted)
+                    .Select(i => new ProductImageGetDTO { Id = i.Id, ImageUrl = i.ImageUrl })
+                    .ToList()
             }).FirstOrDefaultAsync();
     }
 

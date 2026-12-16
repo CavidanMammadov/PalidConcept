@@ -17,6 +17,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("sign-in")]
+    [AllowAnonymous]
     public async Task<IActionResult> SignIn([FromBody] SignInDTO userSignInDTO)
     {
         var response = await _authService.SignInAsync(userSignInDTO);
@@ -24,6 +25,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("refresh-token")]
+    [AllowAnonymous]
     public async Task<IActionResult> RefreshToken([FromForm] string refreshToken)
     {
         var response = await _authService.SignInWithRefreshTokenAsync(refreshToken);

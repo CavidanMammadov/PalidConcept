@@ -35,10 +35,11 @@ public class NotificationsController(PalidArtDbContext context, IHubContext<Pali
             .Where(o => orderIds.Contains(o.Id))
             .Select(o => new
             {
-                o.Id, o.CustomerName, o.CustomerPhone, o.RecipientPhone, o.TotalAmount,
+                o.Id, o.CustomerName, o.CustomerPhone, o.CustomerNotes, o.TotalAmount,
                 Lines = o.Items.Where(i => !i.IsDeleted).Select(i => new
                 {
                     name = i.Product.Name,
+                    notes = i.AdditionalNotes,
                     quantity = i.Quantity,
                     unitPrice = i.UnitPrice
                 }).ToList()
@@ -50,10 +51,11 @@ public class NotificationsController(PalidArtDbContext context, IHubContext<Pali
             var o = n.OrderId != null && orders.TryGetValue(n.OrderId.Value, out var found) ? found : null;
             return new
             {
-                n.Id, n.Type, n.Title, n.Message, n.OrderId, n.EmailSent, n.Error, n.IsRead, n.CreatedAt, n.ReadAt,
+                n.Id, n.Type, n.Title, n.Message, n.OrderId, n.EmailSent, n.Error, n.IsRead,
+                CreatedAt = DateTime.SpecifyKind(n.CreatedAt, DateTimeKind.Utc), n.ReadAt,
                 customerName = o?.CustomerName,
                 customerPhone = o?.CustomerPhone,
-                recipientPhone = o?.RecipientPhone,
+                customerNotes = o?.CustomerNotes,
                 totalAmount = o?.TotalAmount,
                 items = o?.Lines
             };

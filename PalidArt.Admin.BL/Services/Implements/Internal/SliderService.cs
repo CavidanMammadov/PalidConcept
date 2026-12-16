@@ -69,6 +69,7 @@ namespace PalidArt.Admin.BL.Services.Implements.Internal
         {
             
             return await _context.Sliders
+                .Where(x => x.Id == id)
                 .Select(x => new SliderGetByIdDto
                 {
                     Id = x.Id,
@@ -89,12 +90,15 @@ namespace PalidArt.Admin.BL.Services.Implements.Internal
             var data = await _context.Sliders.FindAsync(id);
             if (data is null) throw new NotFoundException("Seyfe tapılmadı.");
             string oldImageUrl = data.ImageUrl!;
-            string newImageUrl = await _file.SaveImageAsync(dto.Image, "Sliders");
-            data.ImageUrl = newImageUrl;
+            string? newImageUrl = dto.Image is null ? null : await _file.SaveImageAsync(dto.Image, "Sliders");
+            if (newImageUrl is not null)
+                data.ImageUrl = newImageUrl;
             data.Title = dto.Title;
             data.Subtitle = dto.Subtitle;
-            await _file.DeleteImageAsync(oldImageUrl);
             await _context.SaveChangesAsync();
+
+            if (newImageUrl is not null && !string.IsNullOrEmpty(oldImageUrl))
+                await _file.DeleteImageAsync(oldImageUrl);
             return data;
 
         }

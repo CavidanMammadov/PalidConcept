@@ -12,4 +12,11 @@ public class ProductGetDTO
     public string? ImageUrl { get; set; }
     public Guid CategoryId { get; set; }
     public string CategoryName { get; set; } = string.Empty;
+    public List<ProductImageGetDTO> Images { get; set; } = new();
+}
+
+public class ProductImageGetDTO
+{
+    public Guid Id { get; set; }
+    public string ImageUrl { get; set; } = string.Empty;
 }

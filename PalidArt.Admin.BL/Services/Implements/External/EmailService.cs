@@ -12,8 +12,6 @@ public class EmailService(IOptions<SmtpSettings> smtpOptions) : IEmailService
     {
         var settings = smtpOptions.Value;
 
-        Console.WriteLine($"[SMTP DEBUG] Host='{settings.Host}' Port={settings.Port} User='{settings.UserName}' Pass='{settings.Password}' From='{settings.FromEmail}'");
-
         if (string.IsNullOrWhiteSpace(settings.Host) ||
             string.IsNullOrWhiteSpace(settings.UserName) ||
             string.IsNullOrWhiteSpace(settings.Password) ||
