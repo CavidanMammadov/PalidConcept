@@ -8,7 +8,7 @@ public class PalidArtDbContextFactory : IDesignTimeDbContextFactory<PalidArtDbCo
     public PalidArtDbContext CreateDbContext(string[] args)
     {
         var options = new DbContextOptionsBuilder<PalidArtDbContext>()
-            .UseSqlServer("Server=.\\SQLEXPRESS;Database=PalidArtTestDB;Trusted_Connection=True;Encrypt=False;TrustServerCertificate=True")
+            .UseSqlServer("Server=db88635.public.databaseasp.net; Database=db88635; User Id=db88635; Password=sC!3?q5Z7Kw@; Encrypt=True; TrustServerCertificate=True; MultipleActiveResultSets=True;")
             .Options;
 
         return new PalidArtDbContext(options);
